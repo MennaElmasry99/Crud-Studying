@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Crud</title>
+    <link rel="stylesheet" href="./css/bootstrap.min.css">
+    <link rel="stylesheet" href="./css/style.css">
+</head>
+
+<body>
+
+    <section id="Crud" class="py-5  ">
+        <div class="container bg-info p-2 rounded-3">
+            <h1 class="text-center">CRUD SYSTEM</h1>
+
+            <div class="form-floating mb-3">
+                <input type="text" class="form-control " id="productName" placeholder="" oninput="validationInputName()">
+                <label for="productName">productName</label>
+                <p class="alert alert-danger d-none " id="nameAlert">"Product name must be 3–20 characters and can contain only letters, numbers, and spaces (e.g., 'iPhone 14', 'Samsung TV')."</p>
+            </div>
+            <div class="form-floating mb-3">
+                <input type="number" class="form-control " id="productPrice" placeholder="" oninput="validationInpuPrice()">
+                <label for="productPrice">productPrice</label>
+                <p class="alert alert-danger d-none " id="priceAlert">"Price must be a positive number (e.g., '499.99', '1500')."</p>
+            </div>
+            <div class="form-floating mb-3">
+                <input type="text" class="form-control" id="productCategory" placeholder="" list="items" oninput="validationInputCategory()">
+                <label for="productCategory">productCategory</label>
+                <p class="alert alert-danger d-none " id="categoryAlert">"Category is required."</p>
+            </div>
+            <datalist id="items">
+                <option value="laptop">
+                <option value="mobile">
+                <option value="screens">
+                <option value="Tv">
+            </datalist>
+            <div class="form-floating mb-3">
+                <textarea class="form-control" id="productDescription" placeholder=""></textarea>
+                <label for="productDescription">productDescription</label>
+            </div>
+            <div class="form-floating mb-3">
+                <input type="file" class="form-control" id="productImage" placeholder="" list="items">
+                <label for="productImage">productImage</label>
+            </div>
+            <button id="addBtn" class="btn btn-primary mb-3" onclick="addProduct()">Add Product</button>
+            <button id="updateBtn" class="btn btn-warning mb-3 d-none" onclick="updateProduct()">Update Product</button>
+        </div>
+    </section>
+
+    <input type="search" oninput="searchItem()" id="searchInput" class="form-control w-50 mx-auto mb-3" placeholder="Search by product name">
+    <section id="products-section" class="py-3">
+        <div class="container">
+            <div class="row" id="productsRow">
+            </div>
+    </section>
+
+
+    <script src="./js/bootstrap.bundle.min.js"></script>
+    <script src="./js/main.js"></script>
+</body>
+
+</html>
